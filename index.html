@@ -1,0 +1,1231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>we2app — Design & Build Apps for Mobile, Desktop & Web</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+    <style>
+        /* ---------- RESET & VARIABLES ---------- */
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #0d0d0d;
+            --bg-secondary: #141414;
+            --bg-card: #1a1a1a;
+            --text-primary: #ffffff;
+            --text-secondary: #b3b3b3;
+            --accent: #c8ff2e;
+            --accent-hover: #b0e620;
+            --border: #2a2a2a;
+            --radius: 12px;
+            --max-width: 1200px;
+            --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-heading: 'Space Grotesk', sans-serif;
+            --transition: 0.3s ease;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        .container {
+            width: 100%;
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ---------- BUTTONS ---------- */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 14px 32px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1rem;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: var(--font-body);
+            line-height: 1;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: #0d0d0d;
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(200, 255, 46, 0.25);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-primary);
+            border: 1.5px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .btn-ghost {
+            background: transparent;
+            color: var(--text-secondary);
+            padding: 14px 24px;
+        }
+
+        .btn-ghost:hover {
+            color: var(--accent);
+        }
+
+        /* ---------- HEADER ---------- */
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(13, 13, 13, 0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .header .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 72px;
+        }
+
+        .logo {
+            font-family: var(--font-heading);
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--text-primary);
+            letter-spacing: -0.5px;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+
+        .nav a {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            transition: var(--transition);
+        }
+
+        .nav a:hover {
+            color: var(--accent);
+        }
+
+        .nav .btn {
+            padding: 10px 24px;
+            font-size: 0.9rem;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 4px;
+        }
+
+        .hamburger span {
+            width: 26px;
+            height: 2px;
+            background: var(--text-primary);
+            border-radius: 2px;
+            transition: var(--transition);
+        }
+
+        /* ---------- HERO ---------- */
+        .hero {
+            padding: 80px 0 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero .container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .hero-content h1 {
+            font-family: var(--font-heading);
+            font-weight: 700;
+            font-size: 3.2rem;
+            line-height: 1.2;
+            letter-spacing: -1px;
+            margin-bottom: 20px;
+        }
+
+        .hero-content h1 .highlight {
+            color: var(--accent);
+        }
+
+        .hero-content p {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            margin-bottom: 32px;
+            max-width: 520px;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .hero-rating {
+            margin-top: 24px;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .hero-rating .stars {
+            color: #fbbf24;
+            letter-spacing: 2px;
+        }
+
+        .hero-visual {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .hero-visual .device-mockup {
+            width: 100%;
+            max-width: 520px;
+            background: var(--bg-card);
+            border-radius: 24px;
+            padding: 20px;
+            border: 1px solid var(--border);
+            box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6);
+        }
+
+        .mockup-header {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .mockup-header .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .mockup-header .dot.red {
+            background: #ff5f56;
+        }
+        .mockup-header .dot.yellow {
+            background: #ffbd2e;
+        }
+        .mockup-header .dot.green {
+            background: #27c93f;
+        }
+
+        .mockup-screen {
+            background: var(--bg-primary);
+            border-radius: 12px;
+            padding: 24px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .mockup-row {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .mockup-row .bar {
+            height: 14px;
+            background: var(--border);
+            border-radius: 6px;
+            flex: 1;
+        }
+
+        .mockup-row .bar.accent {
+            background: var(--accent);
+            max-width: 60%;
+        }
+
+        .mockup-row .bar.short {
+            max-width: 40%;
+        }
+
+        .mockup-row .icon-box {
+            width: 40px;
+            height: 40px;
+            background: var(--border);
+            border-radius: 10px;
+            flex-shrink: 0;
+        }
+
+        /* ---------- SOCIAL PROOF ---------- */
+        .social-proof {
+            padding: 40px 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .social-proof p {
+            text-align: center;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 24px;
+        }
+
+        .logos {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 48px;
+            flex-wrap: wrap;
+            opacity: 0.6;
+        }
+
+        .logos .logo-placeholder {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            letter-spacing: 1px;
+            font-family: var(--font-heading);
+        }
+
+        /* ---------- SERVICES ---------- */
+        .services {
+            padding: 80px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 56px;
+        }
+
+        .section-header h2 {
+            font-family: var(--font-heading);
+            font-size: 2.4rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            margin-bottom: 12px;
+        }
+
+        .section-header p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 24px;
+        }
+
+        .service-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 32px 24px;
+            transition: var(--transition);
+        }
+
+        .service-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-4px);
+        }
+
+        .service-card .icon {
+            font-size: 2.2rem;
+            margin-bottom: 16px;
+        }
+
+        .service-card h3 {
+            font-family: var(--font-heading);
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+        }
+
+        .service-card p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 16px;
+        }
+
+        .service-card .tech-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .service-card .tech-tags span {
+            background: var(--bg-primary);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            border: 1px solid var(--border);
+        }
+
+        .service-card .link {
+            color: var(--accent);
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-top: 12px;
+            display: inline-block;
+        }
+
+        /* ---------- WHY US ---------- */
+        .why-us {
+            padding: 80px 0;
+            background: var(--bg-secondary);
+        }
+
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 32px;
+        }
+
+        .why-item {
+            text-align: center;
+            padding: 24px 16px;
+        }
+
+        .why-item .emoji {
+            font-size: 2.8rem;
+            margin-bottom: 12px;
+        }
+
+        .why-item h4 {
+            font-family: var(--font-heading);
+            font-size: 1.1rem;
+            margin-bottom: 6px;
+        }
+
+        .why-item p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* ---------- PROCESS ---------- */
+        .process {
+            padding: 80px 0;
+        }
+
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 24px;
+            position: relative;
+        }
+
+        .process-step {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 28px 20px;
+            text-align: center;
+            position: relative;
+        }
+
+        .process-step .step-number {
+            font-family: var(--font-heading);
+            font-weight: 700;
+            font-size: 2.2rem;
+            color: var(--accent);
+            opacity: 0.3;
+            position: absolute;
+            top: 12px;
+            right: 20px;
+        }
+
+        .process-step .step-icon {
+            font-size: 2rem;
+            margin-bottom: 12px;
+        }
+
+        .process-step h4 {
+            font-family: var(--font-heading);
+            font-size: 1.1rem;
+            margin-bottom: 6px;
+        }
+
+        .process-step p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* ---------- PORTFOLIO ---------- */
+        .portfolio {
+            padding: 80px 0;
+            background: var(--bg-secondary);
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+        }
+
+        .portfolio-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .portfolio-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-4px);
+        }
+
+        .portfolio-card .card-image {
+            height: 200px;
+            background: var(--bg-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .portfolio-card .card-body {
+            padding: 24px;
+        }
+
+        .portfolio-card .card-body .tag {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .portfolio-card .card-body h4 {
+            font-family: var(--font-heading);
+            font-size: 1.2rem;
+            margin: 8px 0 6px;
+        }
+
+        .portfolio-card .card-body p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 12px;
+        }
+
+        .portfolio-card .card-body .result {
+            font-weight: 600;
+            color: var(--text-primary);
+            font-size: 0.9rem;
+        }
+
+        .portfolio-card .card-body .link {
+            color: var(--accent);
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: inline-block;
+            margin-top: 8px;
+        }
+
+        /* ---------- TESTIMONIALS ---------- */
+        .testimonials {
+            padding: 80px 0;
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+
+        .testimonial-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 28px 24px;
+        }
+
+        .testimonial-card .quote {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            font-style: italic;
+            margin-bottom: 16px;
+        }
+
+        .testimonial-card .author {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .testimonial-card .author .avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            color: var(--accent);
+            font-size: 1.2rem;
+        }
+
+        .testimonial-card .author .info .name {
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .testimonial-card .author .info .role {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        /* ---------- CTA SECTION ---------- */
+        .cta-section {
+            padding: 80px 0;
+            background: var(--bg-secondary);
+            text-align: center;
+        }
+
+        .cta-section h2 {
+            font-family: var(--font-heading);
+            font-size: 2.4rem;
+            margin-bottom: 12px;
+        }
+
+        .cta-section p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            max-width: 540px;
+            margin: 0 auto 32px;
+        }
+
+        .cta-form {
+            max-width: 520px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .cta-form .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .cta-form input,
+        .cta-form select,
+        .cta-form textarea {
+            width: 100%;
+            padding: 14px 16px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: var(--font-body);
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        .cta-form input:focus,
+        .cta-form select:focus,
+        .cta-form textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        .cta-form textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .cta-form .btn {
+            width: 100%;
+            padding: 16px;
+            font-size: 1.05rem;
+        }
+
+        .cta-form .microcopy {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin-top: 4px;
+        }
+
+        /* ---------- FOOTER ---------- */
+        .footer {
+            border-top: 1px solid var(--border);
+            padding: 48px 0 24px;
+        }
+
+        .footer .container {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+        }
+
+        .footer .brand p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-top: 8px;
+            max-width: 280px;
+        }
+
+        .footer .col h5 {
+            font-family: var(--font-heading);
+            font-size: 0.9rem;
+            margin-bottom: 16px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-secondary);
+        }
+
+        .footer .col a {
+            display: block;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+            transition: var(--transition);
+        }
+
+        .footer .col a:hover {
+            color: var(--accent);
+        }
+
+        .footer .social {
+            display: flex;
+            gap: 16px;
+            margin-top: 12px;
+        }
+
+        .footer .social a {
+            font-size: 1.2rem;
+        }
+
+        .footer-bottom {
+            grid-column: 1 / -1;
+            border-top: 1px solid var(--border);
+            padding-top: 24px;
+            margin-top: 24px;
+            text-align: center;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        /* ---------- RESPONSIVE ---------- */
+        @media (max-width: 1024px) {
+            .hero .container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .hero-content p {
+                margin: 0 auto 32px;
+            }
+            .hero-cta {
+                justify-content: center;
+            }
+            .hero-visual .device-mockup {
+                max-width: 400px;
+                margin: 0 auto;
+            }
+            .footer .container {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav {
+                display: none;
+            }
+            .nav.open {
+                display: flex;
+                flex-direction: column;
+                position: absolute;
+                top: 72px;
+                left: 0;
+                right: 0;
+                background: var(--bg-primary);
+                border-bottom: 1px solid var(--border);
+                padding: 24px;
+                gap: 20px;
+            }
+            .hamburger {
+                display: flex;
+            }
+            .hero-content h1 {
+                font-size: 2.2rem;
+            }
+            .section-header h2 {
+                font-size: 1.8rem;
+            }
+            .cta-section h2 {
+                font-size: 1.8rem;
+            }
+            .cta-form .form-row {
+                grid-template-columns: 1fr;
+            }
+            .footer .container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .footer .brand p {
+                margin: 8px auto 0;
+            }
+            .footer .social {
+                justify-content: center;
+            }
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+            }
+            .testimonial-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-content h1 {
+                font-size: 1.8rem;
+            }
+            .btn {
+                padding: 12px 24px;
+                font-size: 0.9rem;
+            }
+            .hero-cta {
+                flex-direction: column;
+                align-items: center;
+            }
+            .logos {
+                gap: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ========== HEADER ========== -->
+    <header class="header" id="header">
+        <div class="container">
+            <a href="#" class="logo">we2<span>app</span></a>
+            <nav class="nav" id="nav">
+                <a href="#services">Services</a>
+                <a href="#work">Work</a>
+                <a href="#process">Process</a>
+                <a href="#about">About</a>
+                <a href="#contact" class="btn btn-primary">Book Free Consultation</a>
+            </nav>
+            <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ========== HERO ========== -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>We Design &amp; Build <span class="highlight">Apps That Grow</span> Your Business</h1>
+                <p>we2app is a full-service app development company. We craft stunning mobile, desktop, and web applications that users love — and businesses profit from.</p>
+                <div class="hero-cta">
+                    <a href="#contact" class="btn btn-primary">Get a Free Project Estimate</a>
+                    <a href="#work" class="btn btn-secondary">See Our Work</a>
+                </div>
+                <div class="hero-rating">
+                    <span class="stars">★★★★★</span> 4.9 / 5 by 120+ clients worldwide
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="device-mockup">
+                    <div class="mockup-header">
+                        <span class="dot red"></span>
+                        <span class="dot yellow"></span>
+                        <span class="dot green"></span>
+                    </div>
+                    <div class="mockup-screen">
+                        <div class="mockup-row">
+                            <div class="icon-box"></div>
+                            <div class="bar accent"></div>
+                        </div>
+                        <div class="mockup-row">
+                            <div class="icon-box"></div>
+                            <div class="bar short"></div>
+                        </div>
+                        <div class="mockup-row">
+                            <div class="icon-box"></div>
+                            <div class="bar"></div>
+                        </div>
+                        <div class="mockup-row">
+                            <div class="icon-box"></div>
+                            <div class="bar short"></div>
+                        </div>
+                        <div class="mockup-row">
+                            <div class="icon-box"></div>
+                            <div class="bar"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SOCIAL PROOF ========== -->
+    <section class="social-proof">
+        <div class="container">
+            <p>Trusted by teams at</p>
+            <div class="logos">
+                <span class="logo-placeholder">meridian</span>
+                <span class="logo-placeholder">peakflow</span>
+                <span class="logo-placeholder">zenth</span>
+                <span class="logo-placeholder">axiom</span>
+                <span class="logo-placeholder">lumen</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SERVICES ========== -->
+    <section class="services" id="services">
+        <div class="container">
+            <div class="section-header">
+                <h2>What We Do</h2>
+                <p>From idea to launch — we handle everything.</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="icon">📱</div>
+                    <h3>Mobile App Development</h3>
+                    <p>iOS (Swift) &amp; Android (Kotlin / Flutter). Native &amp; cross-platform apps.</p>
+                    <div class="tech-tags">
+                        <span>Swift</span>
+                        <span>Kotlin</span>
+                        <span>Flutter</span>
+                    </div>
+                    <a href="#" class="link">Learn more →</a>
+                </div>
+                <div class="service-card">
+                    <div class="icon">🌐</div>
+                    <h3>Web Application Development</h3>
+                    <p>React, Angular, Node.js, Python. Progressive web apps (PWAs).</p>
+                    <div class="tech-tags">
+                        <span>React</span>
+                        <span>Node.js</span>
+                        <span>Python</span>
+                    </div>
+                    <a href="#" class="link">Learn more →</a>
+                </div>
+                <div class="service-card">
+                    <div class="icon">💻</div>
+                    <h3>Desktop App Development</h3>
+                    <p>Windows, macOS, Linux. Offline-first solutions.</p>
+                    <div class="tech-tags">
+                        <span>Electron</span>
+                        <span>Tauri</span>
+                        <span>.NET</span>
+                    </div>
+                    <a href="#" class="link">Learn more →</a>
+                </div>
+                <div class="service-card">
+                    <div class="icon">🎨</div>
+                    <h3>UI/UX Design &amp; Consulting</h3>
+                    <p>User research, prototyping, design systems &amp; branding.</p>
+                    <div class="tech-tags">
+                        <span>Figma</span>
+                        <span>Prototyping</span>
+                        <span>Branding</span>
+                    </div>
+                    <a href="#" class="link">Learn more →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== WHY US ========== -->
+    <section class="why-us" id="about">
+        <div class="container">
+            <div class="section-header">
+                <h2>Why 120+ Businesses Choose we2app</h2>
+            </div>
+            <div class="why-grid">
+                <div class="why-item">
+                    <div class="emoji">🚀</div>
+                    <h4>Speed to Market</h4>
+                    <p>Your MVP launched in as little as 4 weeks.</p>
+                </div>
+                <div class="why-item">
+                    <div class="emoji">💎</div>
+                    <h4>Premium Quality</h4>
+                    <p>Senior engineers, pixel-perfect design.</p>
+                </div>
+                <div class="why-item">
+                    <div class="emoji">🛡️</div>
+                    <h4>Post-Launch Support</h4>
+                    <p>Free 90-day bug fixes &amp; maintenance.</p>
+                </div>
+                <div class="why-item">
+                    <div class="emoji">🤝</div>
+                    <h4>No-Lock-In Contract</h4>
+                    <p>Pay for what you need. Stay as long as you want.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== PROCESS ========== -->
+    <section class="process" id="process">
+        <div class="container">
+            <div class="section-header">
+                <h2>Our Process — Simple &amp; Transparent</h2>
+                <p>Four steps from idea to launch.</p>
+            </div>
+            <div class="process-steps">
+                <div class="process-step">
+                    <span class="step-number">01</span>
+                    <div class="step-icon">🔍</div>
+                    <h4>Discover</h4>
+                    <p>Free consultation to understand your goals and technical requirements.</p>
+                </div>
+                <div class="process-step">
+                    <span class="step-number">02</span>
+                    <div class="step-icon">✏️</div>
+                    <h4>Design</h4>
+                    <p>UI/UX prototypes and wireframes for your approval before we code.</p>
+                </div>
+                <div class="process-step">
+                    <span class="step-number">03</span>
+                    <div class="step-icon">⚙️</div>
+                    <h4>Develop</h4>
+                    <p>Agile sprints with bi-weekly progress reports. You always know where we are.</p>
+                </div>
+                <div class="process-step">
+                    <span class="step-number">04</span>
+                    <div class="step-icon">🚀</div>
+                    <h4>Launch &amp; Scale</h4>
+                    <p>Publish to App Store / Google Play / Web, with ongoing monitoring and support.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== PORTFOLIO ========== -->
+    <section class="portfolio" id="work">
+        <div class="container">
+            <div class="section-header">
+                <h2>Recent Work That Speaks for Itself</h2>
+                <p>Real results from real partnerships.</p>
+            </div>
+            <div class="portfolio-grid">
+                <div class="portfolio-card">
+                    <div class="card-image">🏥</div>
+                    <div class="card-body">
+                        <span class="tag">Healthcare</span>
+                        <h4>MedTrack</h4>
+                        <p>Complex patient data management and offline access for field nurses.</p>
+                        <p class="result">50,000+ downloads • 4.8★ rating</p>
+                        <a href="#" class="link">Read Case Study →</a>
+                    </div>
+                </div>
+                <div class="portfolio-card">
+                    <div class="card-image">📊</div>
+                    <div class="card-body">
+                        <span class="tag">E-Commerce</span>
+                        <h4>ShopLytics</h4>
+                        <p>Real-time inventory dashboard across 3 warehouses with a modern UI.</p>
+                        <p class="result">40% faster workflows • $200k savings</p>
+                        <a href="#" class="link">Read Case Study →</a>
+                    </div>
+                </div>
+                <div class="portfolio-card">
+                    <div class="card-image">🏋️</div>
+                    <div class="card-body">
+                        <span class="tag">Fitness SaaS</span>
+                        <h4>FitLaunch</h4>
+                        <p>MVP delivered in under 6 weeks for a startup facing a demo deadline.</p>
+                        <p class="result">Secured $1.2M seed funding</p>
+                        <a href="#" class="link">Read Case Study →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== TESTIMONIALS ========== -->
+    <section class="testimonials">
+        <div class="container">
+            <div class="section-header">
+                <h2>Don't Take Our Word for It</h2>
+            </div>
+            <div class="testimonial-grid">
+                <div class="testimonial-card">
+                    <p class="quote">“The we2app team rebuilt our entire customer portal in 8 weeks. Our churn rate dropped 25% because the app finally works the way our users expect.”</p>
+                    <div class="author">
+                        <div class="avatar">SM</div>
+                        <div class="info">
+                            <div class="name">Sarah Mitchell</div>
+                            <div class="role">CEO, ShopLytics</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <p class="quote">“I had a rough idea. They turned it into a polished, investor-ready demo in under a month. We closed our seed round because of it.”</p>
+                    <div class="author">
+                        <div class="avatar">DC</div>
+                        <div class="info">
+                            <div class="name">David Chen</div>
+                            <div class="role">Founder, FitLaunch</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <p class="quote">“Their communication is brilliant. Weekly updates, realistic timelines, and beautiful design. We’ve already hired them for a second project.”</p>
+                    <div class="author">
+                        <div class="avatar">ER</div>
+                        <div class="info">
+                            <div class="name">Emma Rodriguez</div>
+                            <div class="role">COO, MedTrack</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== CTA SECTION ========== -->
+    <section class="cta-section" id="contact">
+        <div class="container">
+            <h2>Have an Idea? Let's Build It Together.</h2>
+            <p>Get a free, no-obligation estimate and a senior-tech review of your idea within 24 hours.</p>
+            <form class="cta-form">
+                <div class="form-row">
+                    <input type="text" placeholder="Your name" required />
+                    <input type="email" placeholder="Business email" required />
+                </div>
+                <div class="form-row">
+                    <select>
+                        <option value="">Project type</option>
+                        <option>Mobile App</option>
+                        <option>Web App</option>
+                        <option>Desktop App</option>
+                        <option>UI/UX Design</option>
+                        <option>Not sure yet</option>
+                    </select>
+                    <select>
+                        <option value="">Budget range</option>
+                        <option>&lt; $10k</option>
+                        <option>$10k – $50k</option>
+                        <option>$50k – $150k</option>
+                        <option>$150k+</option>
+                    </select>
+                </div>
+                <textarea placeholder="Tell us about your idea (optional)"></textarea>
+                <button type="submit" class="btn btn-primary">Send My Request</button>
+                <p class="microcopy">No spam. NDA available. Average reply time: 4 business hours.</p>
+            </form>
+        </div>
+    </section>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="brand">
+                <a href="#" class="logo">we2<span>app</span></a>
+                <p>Full-service app development company. We design and build mobile, desktop, and web applications that grow businesses.</p>
+                <div class="social">
+                    <a href="#" aria-label="LinkedIn">🔗</a>
+                    <a href="#" aria-label="Twitter">🐦</a>
+                    <a href="#" aria-label="Dribbble">🏀</a>
+                    <a href="#" aria-label="GitHub">🐙</a>
+                </div>
+            </div>
+            <div class="col">
+                <h5>Quick Links</h5>
+                <a href="#services">Services</a>
+                <a href="#work">Work</a>
+                <a href="#process">Process</a>
+                <a href="#about">About</a>
+                <a href="#contact">Contact</a>
+            </div>
+            <div class="col">
+                <h5>Services</h5>
+                <a href="#">Mobile App Development</a>
+                <a href="#">Web Development</a>
+                <a href="#">Desktop Apps</a>
+                <a href="#">UI/UX Design</a>
+            </div>
+            <div class="col">
+                <h5>Contact</h5>
+                <a href="mailto:hello@we2app.com">hello@we2app.com</a>
+                <a href="#">Hanoi, Vietnam</a>
+                <a href="#">+84 xxx xxx xxx</a>
+            </div>
+            <div class="footer-bottom">
+                &copy; 2026 we2app. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========== HAMBURGER TOGGLE ========== -->
+    <script>
+        const hamburger = document.getElementById('hamburger');
+        const nav = document.getElementById('nav');
+        hamburger.addEventListener('click', () => {
+            nav.classList.toggle('open');
+        });
+        // close nav on link click (mobile)
+        nav.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                nav.classList.remove('open');
+            });
+        });
+    </script>
+</body>
+</html>
