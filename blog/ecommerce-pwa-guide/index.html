@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>E-commerce PWA Guide — Inventory & Speed | we2app Blog</title>
+    <meta name="description" content="E-commerce PWA guide — real-time inventory sync, 40% faster storefronts, $200k savings. Build offline-first PWAs trusted by 120+ brands worldwide with we2app." />
+    <link rel="canonical" href="https://we2app.com/blog/ecommerce-pwa-guide/" />
+    <meta name="theme-color" content="#0B0C0F" />
+    <meta property="og:title" content="E-commerce PWA Guide — Inventory & Speed" />
+    <meta property="og:description" content="E-commerce PWA guide — real-time inventory sync, 40% faster storefronts, $200k savings. Build offline-first PWAs trusted by 120+ brands worldwide with we2app." />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://we2app.com/blog/ecommerce-pwa-guide/" />
+    <meta property="og:image" content="https://we2app.com/og-cover.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="E-commerce PWA Guide — Inventory & Speed" />
+    <meta name="twitter:description" content="E-commerce PWA guide — real-time inventory sync, 40% faster storefronts, $200k savings. Build offline-first PWAs trusted by 120+ brands worldwide with we2app." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+    <!-- Structured Data: Organization -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ProfessionalService",
+      "name": "we2app",
+      "url": "https://we2app.com",
+      "logo": "https://we2app.com/logo.png",
+      "image": "https://we2app.com/og-cover.jpg",
+      "description": "Full-service app development company for mobile, desktop and web. Senior remote team. 120+ products shipped since 2019.",
+      "email": "team@we2app.com",
+      "foundingDate": "2019",
+      "priceRange": "$$",
+      "areaServed": ["US","SG","VN","EU","AU"],
+      "sameAs": ["https://www.linkedin.com/company/we2app","https://github.com/we2app","https://clutch.co/profile/we2app"],
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "4.9",
+        "reviewCount": "120",
+        "bestRating": "5",
+        "worstRating": "1"
+      }
+    }
+    </script>
+    <!-- Structured Data: WebSite -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "we2app",
+      "url": "https://we2app.com/",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://we2app.com/blog/?s={search_term_string}",
+        "query-input": "required name=search_term_string"
+      }
+    }
+    </script>
+    <!-- Structured Data: WebPage -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": "E-commerce PWA Guide — Inventory & Speed | we2app Blog",
+      "url": "https://we2app.com/blog/ecommerce-pwa-guide/",
+      "description": "E-commerce PWA guide — real-time inventory sync, 40% faster storefronts, $200k savings. Build offline-first PWAs trusted by 120+ brands worldwide with we2app.",
+      "isPartOf": { "@type": "WebSite", "name": "we2app", "url": "https://we2app.com/" },
+      "inLanguage": "en",
+      "publisher": { "@type": "Organization", "name": "we2app", "logo": { "@type": "ImageObject", "url": "https://we2app.com/logo.png" } }
+    }
+    </script>
+    <!-- Structured Data: BlogPosting -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": "E-commerce PWA Guide — Inventory & Speed",
+      "name": "E-commerce PWA Guide — Inventory & Speed",
+      "description": "E-commerce PWA guide — real-time inventory sync, 40% faster storefronts, $200k savings. Build offline-first PWAs trusted by 120+ brands worldwide with we2app.",
+      "url": "https://we2app.com/blog/ecommerce-pwa-guide/",
+      "mainEntityOfPage": { "@type": "WebPage", "@id": "https://we2app.com/blog/ecommerce-pwa-guide/" },
+      "datePublished": "2026-02-20",
+      "dateModified": "2026-02-20",
+      "author": { "@type": "Person", "name": "Linh Tran" },
+      "publisher": { "@type": "Organization", "name": "we2app", "logo": { "@type": "ImageObject", "url": "https://we2app.com/logo.png" } },
+      "image": "https://we2app.com/og-cover.jpg",
+      "articleSection": "E-commerce",
+      "keywords": "PWA, e-commerce, progressive web app, inventory, offline, performance",
+      "inLanguage": "en",
+      "isPartOf": { "@type": "Blog", "@id": "https://we2app.com/blog/#blog", "name": "we2app Blog" }
+    }
+    </script>
+    <!-- Structured Data: BreadcrumbList Home > Blog > Post -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://we2app.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://we2app.com/blog/" },
+        { "@type": "ListItem", "position": 3, "name": "E-commerce PWA Guide — Inventory & Speed", "item": "https://we2app.com/blog/ecommerce-pwa-guide/" }
+      ]
+    }
+    </script>
+    <link rel="stylesheet" href="/assets/style.css" />
+</head>
+
+<body>
+    <a href="#main-content" class="skip-link" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;">Skip to content</a>
+    <style>.skip-link:focus{left:16px;top:12px;width:auto;height:auto;background:var(--accent);color:var(--accent-ink);padding:8px 12px;border-radius:8px;z-index:999;}</style>
+<!-- ========== TRUST BAR ========== -->
+    <div class="trust-bar">
+        <span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="#0B0C0F"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            4.9/5 on Clutch (38 reviews)
+        </span>
+        <span class="dot-sep"></span>
+        <span>120+ products shipped since 2019</span>
+        <span class="dot-sep"></span>
+        <span>NDA & GDPR compliant • Code you own 100%</span>
+        <span class="dot-sep"></span>
+        <a href="#contact">Free estimate in 24h →</a>
+    </div>
+
+    <!-- ========== HEADER ========== -->
+    <header class="header" id="header">
+        <div class="container">
+            <a href="/" class="logo" aria-label="we2app home">we2<span>app</span></a>
+            <nav class="nav" id="nav" aria-label="Primary">
+                <ul class="nav-list">
+                    <li class="nav-item has-dropdown">
+                        <button class="nav-link" aria-expanded="false" aria-haspopup="true">Product <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></button>
+                        <div class="dropdown" role="menu">
+                            <div class="dropdown-grid">
+                                <a href="/services/mobile/" class="dropdown-item" role="menuitem">
+                                    <span class="d-icon">📱</span>
+                                    <span><h4>Mobile Apps</h4><p>Swift, Kotlin, Flutter — iOS & Android, 4–6 weeks MVP.</p></span>
+                                </a>
+                                <a href="/services/web/" class="dropdown-item" role="menuitem">
+                                    <span class="d-icon">🌐</span>
+                                    <span><h4>Web Apps</h4><p>React, Next.js, Node, Python — dashboards & SaaS.</p></span>
+                                </a>
+                                <a href="/services/desktop/" class="dropdown-item" role="menuitem">
+                                    <span class="d-icon">💻</span>
+                                    <span><h4>Desktop Apps</h4><p>Electron, Tauri, .NET — offline-first for Win/Mac/Linux.</p></span>
+                                </a>
+                                <a href="/services/design/" class="dropdown-item" role="menuitem">
+                                    <span class="d-icon">🎨</span>
+                                    <span><h4>UI/UX Design</h4><p>Figma, design systems, prototypes you can test.</p></span>
+                                </a>
+                            </div>
+                            <div class="dropdown-foot"><span>Senior team, no juniors. Fixed-price sprints.</span><a href="/services/">View all services →</a></div>
+                        </div>
+                    </li>
+                    <li class="nav-item has-dropdown">
+                        <button class="nav-link" aria-expanded="false" aria-haspopup="true">Solutions <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></button>
+                        <div class="dropdown" role="menu">
+                            <div class="dropdown-grid">
+                                <a href="/solutions/fintech/" class="dropdown-item" role="menuitem">
+                                    <span class="d-icon">💳</span>
+                                    <span><h4>Fintech</h4><p>KYC, ledger, trading — secure & compliant.</p></span>
+                                </a>
+                                <a href="/solutions/healthcare/" class="dropdown-item" role="menuitem">
+                                    <span class="d-icon">🏥</span>
+                                    <span><h4>Healthcare</h4><p>HIPAA-aware offline sync for field teams.</p></span>
+                                </a>
+                                <a href="/solutions/ecommerce/" class="dropdown-item" role="menuitem">
+                                    <span class="d-icon">🛒</span>
+                                    <span><h4>E-commerce</h4><p>Inventory, PWA, real-time dashboards.</p></span>
+                                </a>
+                                <a href="/solutions/saas/" class="dropdown-item" role="menuitem">
+                                    <span class="d-icon">⚡</span>
+                                    <span><h4>SaaS</h4><p>Multi-tenant, billing, analytics from day one.</p></span>
+                                </a>
+                            </div>
+                            <div class="dropdown-foot"><span>500k+ users shipped across 4 verticals.</span><a href="/solutions/">Explore solutions →</a></div>
+                        </div>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="/work/">Work</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/process/">Process</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/pricing/">Pricing</a></li>
+                </ul>
+                <div class="nav-right">
+                    <a href="/blog/">Blog</a>
+                    <a href="/about/">About</a>
+                    <a href="mailto:team@we2app.com">team@we2app.com</a>
+                    <a href="/contact/" class="btn btn-secondary">Book Free Consultation</a>
+                </div>
+            </nav>
+            <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ========== BREADCRUMB Home > Blog > Post ========== -->
+    <nav class="breadcrumb container" aria-label="Breadcrumb">
+        <ol>
+            <li><a href="/">Home</a></li>
+            <li><a href="/blog/">Blog</a></li>
+            <li aria-current="page">E-commerce PWA Guide — Inventory & Speed</li>
+        </ol>
+    </nav>
+
+    <!-- ========== BLOG LAYOUT: ARTICLE + SIDEBAR ========== -->
+    <main class="container blog-layout" id="main-content">
+        <article class="post-article" itemscope itemtype="https://schema.org/BlogPosting" style="background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius); padding:32px 28px; display:flex; flex-direction:column; gap:28px; box-shadow:0 1px 0 rgba(255,255,255,0.02) inset;">
+            <meta itemprop="headline" content="E-commerce PWA Guide — Inventory & Speed" />
+            <meta itemprop="description" content="E-commerce PWA guide — real-time inventory sync, 40% faster storefronts, $200k savings. Build offline-first PWAs trusted by 120+ brands worldwide with we2app." />
+            <meta itemprop="datePublished" content="2026-02-20" />
+            <meta itemprop="author" content="Linh Tran" />
+            <meta itemprop="mainEntityOfPage" content="https://we2app.com/blog/ecommerce-pwa-guide/" />
+
+            <!-- Article Header with H1 -->
+            <header>
+                <h1 itemprop="headline">E-commerce PWA Guide — Inventory & Speed</h1>
+                <div class="post-meta" style="display:flex; flex-wrap:wrap; gap:10px 14px; align-items:center; font-size:0.76rem; color:var(--text-muted); margin-top:16px; border-top:none; padding-top:0;">
+                    <span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> <time datetime="2026-02-20" itemprop="datePublished">Feb 20, 2026</time></span>
+                    <span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg> <span itemprop="author" itemscope itemtype="https://schema.org/Person"><span itemprop="name">Linh Tran</span></span></span>
+                    <span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg> E-commerce</span>
+                    <span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 7 min read</span>
+                </div>
+            </header>
+
+            <!-- Intro 50 words -->
+            <p class="lead" style="font-size:1.06rem; color:var(--text-secondary); line-height:1.7; border-left:3px solid var(--accent); padding-left:16px;">Modern PWA storefronts solve costly inventory headaches for growing retailers. This guide explains how offline-first catalogs, real-time stock sync, and app-like speed deliver 40% faster load times, higher conversions, and up to $200k annual savings without rebuilding your entire commerce stack completely trusted globally today with we2app experts helping scale.</p>
+
+            <!-- Section 1: Real-time inventory — 80 words -->
+            <section aria-labelledby="real-time-inventory">
+                <h2 id="real-time-inventory" style="font-family:var(--font-heading); font-size:1.6rem; font-weight:700; letter-spacing:-0.02em; margin-bottom:12px; color:var(--text-primary);">1. Real-time Inventory Without Overselling</h2>
+                <p style="font-size:0.96rem; color:var(--text-secondary); line-height:1.7; margin-bottom:14px;">Stockouts and oversells kill trust faster than any slow page ever will for customers daily. We sync inventory in real time across Shopify, ERP, and warehouse feeds using event-driven APIs, webhooks, and optimistic locking that prevents double-sells instantly. Your PWA reads this single source of truth, updates carts, and shows accurate availability even on flaky mobile networks worldwide. Explore our <a href="/solutions/ecommerce/" style="color:var(--accent); font-weight:600;">e-commerce solutions</a> and <a href="/services/web/" style="color:var(--accent); font-weight:600;">web development</a> expertise, then review proof in <a href="/work/" style="color:var(--accent); font-weight:600;">our work</a> before you <a href="/contact/" style="color:var(--accent); font-weight:600;">contact</a> us to scope today quickly.</p>
+                <ul style="display:flex; flex-direction:column; gap:8px; list-style:none; padding:0; margin:0;">
+                    <li style="display:flex; gap:10px; align-items:flex-start; font-size:0.90rem; color:var(--text-secondary); line-height:1.6;"><span style="width:20px; height:20px; border-radius:50%; background:var(--accent-soft); border:1px solid var(--accent-border); display:grid; place-items:center; flex-shrink:0; margin-top:1px; color:var(--accent); font-size:0.72rem;">✓</span><span>Event-driven webhooks sync Shopify, ERP, and WMS every 2 seconds with retry queues.</span></li>
+                    <li style="display:flex; gap:10px; align-items:flex-start; font-size:0.90rem; color:var(--text-secondary); line-height:1.6;"><span style="width:20px; height:20px; border-radius:50%; background:var(--accent-soft); border:1px solid var(--accent-border); display:grid; place-items:center; flex-shrink:0; margin-top:1px; color:var(--accent); font-size:0.72rem;">✓</span><span>Optimistic locking plus low-stock alerts blocks oversells before payment is captured.</span></li>
+                    <li style="display:flex; gap:10px; align-items:flex-start; font-size:0.90rem; color:var(--text-secondary); line-height:1.6;"><span style="width:20px; height:20px; border-radius:50%; background:var(--accent-soft); border:1px solid var(--accent-border); display:grid; place-items:center; flex-shrink:0; margin-top:1px; color:var(--accent); font-size:0.72rem;">✓</span><span>Unified dashboard shows live availability and audit logs — explore <a href="/solutions/ecommerce/" style="color:var(--accent); font-weight:600;">e-commerce solutions</a> and <a href="/services/web/" style="color:var(--accent); font-weight:600;">web</a> patterns.</span></li>
+                </ul>
+            </section>
+
+            <!-- Section 2: PWA speed offline — 80 words -->
+            <section aria-labelledby="pwa-speed-offline">
+                <h2 id="pwa-speed-offline" style="font-family:var(--font-heading); font-size:1.6rem; font-weight:700; letter-spacing:-0.02em; margin-bottom:12px; color:var(--text-primary);">2. PWA Speed & Offline That Converts</h2>
+                <p style="font-size:0.96rem; color:var(--text-secondary); line-height:1.7; margin-bottom:14px;">Shoppers abandon slow storefronts in seconds, especially on 4G or spotty connections abroad constantly. Our PWAs cache catalog, images, and cart with service workers, then hydrate instantly via app-shell architecture for native-like performance without app store friction. The result is 40% faster first contentful paint, instant repeat views, and resilient offline browsing that keeps selling when the network drops entirely. Built with our <a href="/services/web/" style="color:var(--accent); font-weight:600;">web</a> stack and proven <a href="/solutions/ecommerce/" style="color:var(--accent); font-weight:600;">e-commerce</a> patterns, see <a href="/work/" style="color:var(--accent); font-weight:600;">work</a> examples or <a href="/contact/" style="color:var(--accent); font-weight:600;">contact</a> us for audits today with confidence.</p>
+                <ul style="display:flex; flex-direction:column; gap:8px; list-style:none; padding:0; margin:0;">
+                    <li style="display:flex; gap:10px; align-items:flex-start; font-size:0.90rem; color:var(--text-secondary); line-height:1.6;"><span style="width:20px; height:20px; border-radius:50%; background:var(--accent-soft); border:1px solid var(--accent-border); display:grid; place-items:center; flex-shrink:0; margin-top:1px; color:var(--accent); font-size:0.72rem;">✓</span><span>Service-worker cache delivers instant app-shell loads and offline catalog browsing everywhere — built with <a href="/services/web/" style="color:var(--accent); font-weight:600;">web</a> expertise.</span></li>
+                    <li style="display:flex; gap:10px; align-items:flex-start; font-size:0.90rem; color:var(--text-secondary); line-height:1.6;"><span style="width:20px; height:20px; border-radius:50%; background:var(--accent-soft); border:1px solid var(--accent-border); display:grid; place-items:center; flex-shrink:0; margin-top:1px; color:var(--accent); font-size:0.72rem;">✓</span><span>Image CDN, lazy hydration, and code-splitting achieve 40% faster paints on mid-range devices today.</span></li>
+                    <li style="display:flex; gap:10px; align-items:flex-start; font-size:0.90rem; color:var(--text-secondary); line-height:1.6;"><span style="width:20px; height:20px; border-radius:50%; background:var(--accent-soft); border:1px solid var(--accent-border); display:grid; place-items:center; flex-shrink:0; margin-top:1px; color:var(--accent); font-size:0.72rem;">✓</span><span>Push notifications re-engage carts; see <a href="/work/" style="color:var(--accent); font-weight:600;">work</a> for conversion uplifts — <a href="/contact/" style="color:var(--accent); font-weight:600;">contact</a> us for audit.</span></li>
+                </ul>
+            </section>
+
+            <!-- Section 3: Ship in 8 weeks — 80 words -->
+            <section aria-labelledby="ship-in-8-weeks">
+                <h2 id="ship-in-8-weeks" style="font-family:var(--font-heading); font-size:1.6rem; font-weight:700; letter-spacing:-0.02em; margin-bottom:12px; color:var(--text-primary);">3. Ship in 8 Weeks With Senior Team</h2>
+                <p style="font-size:0.96rem; color:var(--text-secondary); line-height:1.7; margin-bottom:14px;">Speed to market beats perfect features when revenue is leaking every week continuously. We ship production-ready commerce PWAs in 8 weeks using fixed-price sprints, senior engineers, and reusable inventory, checkout, and payments modules battle-tested since 2019. Weekly demos, async updates, and staging previews keep you in control without micromanagement or delays. Trusted by 120+ brands worldwide, our remote team integrates ERP, POS, and analytics from day one. Review <a href="/solutions/ecommerce/" style="color:var(--accent); font-weight:600;">e-commerce solutions</a>, <a href="/services/web/" style="color:var(--accent); font-weight:600;">web services</a>, <a href="/work/" style="color:var(--accent); font-weight:600;">work</a>, then <a href="/contact/" style="color:var(--accent); font-weight:600;">contact</a> we2app today.</p>
+                <ul style="display:flex; flex-direction:column; gap:8px; list-style:none; padding:0; margin:0;">
+                    <li style="display:flex; gap:10px; align-items:flex-start; font-size:0.90rem; color:var(--text-secondary); line-height:1.6;"><span style="width:20px; height:20px; border-radius:50%; background:var(--accent-soft); border:1px solid var(--accent-border); display:grid; place-items:center; flex-shrink:0; margin-top:1px; color:var(--accent); font-size:0.72rem;">✓</span><span>Fixed-price 8-week sprint: discovery, PWA build, QA, and launch with weekly demos — start via <a href="/contact/" style="color:var(--accent); font-weight:600;">contact</a>.</span></li>
+                    <li style="display:flex; gap:10px; align-items:flex-start; font-size:0.90rem; color:var(--text-secondary); line-height:1.6;"><span style="width:20px; height:20px; border-radius:50%; background:var(--accent-soft); border:1px solid var(--accent-border); display:grid; place-items:center; flex-shrink:0; margin-top:1px; color:var(--accent); font-size:0.72rem;">✓</span><span>Senior team reuses checkout, inventory, and payments modules — see <a href="/work/" style="color:var(--accent); font-weight:600;">work</a> for proven results.</span></li>
+                    <li style="display:flex; gap:10px; align-items:flex-start; font-size:0.90rem; color:var(--text-secondary); line-height:1.6;"><span style="width:20px; height:20px; border-radius:50%; background:var(--accent-soft); border:1px solid var(--accent-border); display:grid; place-items:center; flex-shrink:0; margin-top:1px; color:var(--accent); font-size:0.72rem;">✓</span><span>Post-launch support integrates analytics, ERP/POS, and scaling; review <a href="/solutions/ecommerce/" style="color:var(--accent); font-weight:600;">e-commerce</a> and <a href="/services/web/" style="color:var(--accent); font-weight:600;">web services</a>.</span></li>
+                </ul>
+            </section>
+
+            <!-- Author Box -->
+            <div class="author-box" style="border:1px solid var(--border); border-radius:var(--radius); padding:20px; display:flex; gap:16px; align-items:center; background:var(--bg-subtle); margin-top:8px;">
+                <div style="width:48px; height:48px; border-radius:50%; background:var(--accent-soft); border:1px solid var(--accent-border); display:grid; place-items:center; font-weight:700; color:var(--accent); flex-shrink:0;">LT</div>
+                <div>
+                    <p style="font-weight:700; color:var(--text-primary); margin:0; font-size:0.96rem;">Linh Tran</p>
+                    <p style="font-size:0.84rem; color:var(--text-muted); margin:4px 0 0; line-height:1.6;">Senior E-commerce Lead at we2app • Published on <time datetime="2026-02-20" itemprop="datePublished">February 20, 2026</time> • E-commerce PWA specialist, 120+ products shipped since 2019. Offline-first storefronts, real-time inventory, and conversion-focused PWAs.</p>
+                </div>
+            </div>
+
+            <!-- Related Posts -->
+            <section aria-labelledby="related-posts" style="border-top:1px solid var(--border); padding-top:20px; margin-top:4px;">
+                <h3 id="related-posts" style="font-family:var(--font-heading); font-size:1.2rem; font-weight:700; color:var(--text-primary); margin-bottom:12px;">Related Posts</h3>
+                <ul style="display:flex; flex-direction:column; gap:10px; list-style:none; padding:0; margin:0;">
+                    <li><a href="/blog/how-to-build-an-mvp-in-4-weeks/" style="color:var(--accent); font-weight:600; font-size:0.92rem; line-height:1.6;">How to Build an MVP in 4 Weeks — Founder Guide</a> <span style="color:var(--text-muted); font-size:0.84rem;">— fixed-price sprint playbook from our senior team.</span></li>
+                    <li><a href="/blog/react-vs-flutter-2026/" style="color:var(--accent); font-weight:600; font-size:0.92rem; line-height:1.6;">React vs Flutter 2026 — Which to Choose?</a> <span style="color:var(--text-muted); font-size:0.84rem;">— performance, hiring, and reuse trade-offs.</span></li>
+                    <li><a href="/blog/hipaa-compliant-healthcare-apps/" style="color:var(--accent); font-weight:600; font-size:0.92rem; line-height:1.6;">HIPAA-Compliant Healthcare Apps</a> <span style="color:var(--text-muted); font-size:0.84rem;">— secure offline sync for regulated industries.</span></li>
+                </ul>
+            </section>
+
+            <!-- Article footer CTA -->
+            <footer style="border-top:1px solid var(--border); padding-top:20px; margin-top:4px; display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between;">
+                <p style="font-size:0.88rem; color:var(--text-secondary); line-height:1.6; max-width:520px;">Want the full checklist? See our <a href="/solutions/ecommerce/" style="color:var(--accent); font-weight:600;">e-commerce solutions</a>, <a href="/services/web/" style="color:var(--accent); font-weight:600;">web services</a>, explore <a href="/work/" style="color:var(--accent); font-weight:600;">work</a> and <a href="/contact/" style="color:var(--accent); font-weight:600;">contact</a> us for a free estimate in 24h.</p>
+                <a href="/contact/" class="btn btn-primary" style="white-space:nowrap;">Book Free Consultation</a>
+            </footer>
+        </article>
+
+        <!-- Sidebar -->
+        <aside class="sidebar" aria-label="Blog sidebar">
+            <div class="sidebar-card">
+                <h3>Categories</h3>
+                <nav class="cat-list" aria-label="Blog categories">
+                    <a href="/blog/#mvp">MVP & Strategy <span class="count">1</span></a>
+                    <a href="/blog/#mobile">Mobile Development <span class="count">1</span></a>
+                    <a href="/blog/#healthcare">Healthcare <span class="count">1</span></a>
+                    <a href="/blog/#ecommerce">E-commerce <span class="count">1</span></a>
+                    <a href="/blog/#desktop">Desktop Apps <span class="count">1</span></a>
+                    <a href="/blog/#saas">SaaS <span class="count">1</span></a>
+                    <a href="/blog/#uiux">UI/UX Design <span class="count">3</span></a>
+                    <a href="/blog/#scaling">Scaling <span class="count">5</span></a>
+                    <a href="/blog/#remote">Remote Teams <span class="count">6</span></a>
+                </nav>
+            </div>
+
+            <div class="sidebar-card newsletter">
+                <h3>Newsletter — <span class="accent">Get insights first</span></h3>
+                <p>Join 2,500+ founders getting monthly app development insights, MVP teardowns, UI/UX tips and scaling case studies. No spam.</p>
+                <form action="mailto:team@we2app.com" method="post" enctype="text/plain" onsubmit="window.location.href='mailto:team@we2app.com?subject=Newsletter%20Signup&body=Please%20subscribe%20me:%20'+encodeURIComponent(this.email.value); return false;">
+                    <label for="newsletter-email" style="font-size:0.78rem; font-weight:600; color:var(--text-secondary);">Email address</label>
+                    <input id="newsletter-email" name="email" type="email" placeholder="you@company.com" required autocomplete="email" />
+                    <button type="submit" class="btn btn-primary">Subscribe — Free</button>
+                </form>
+                <p class="fine">By subscribing you agree to our Privacy Policy. Or email us directly at <a href="mailto:team@we2app.com">team@we2app.com</a> with subject “Subscribe”.</p>
+            </div>
+
+            <div class="sidebar-card">
+                <h3>Explore we2app</h3>
+                <nav class="sidebar-links" aria-label="Internal links">
+                    <a href="/services/web/"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 9h6v6H9z"/></svg> Our Services — mobile, web, desktop & UI/UX</a>
+                    <a href="/solutions/ecommerce/"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-4-4h16"/><circle cx="18" cy="7" r="3"/></svg> E-commerce Solutions — PWA & Inventory</a>
+                    <a href="/work/"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-4-4h16"/><circle cx="18" cy="7" r="3"/></svg> Our Work & Case Studies</a>
+                    <a href="/contact/"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg> Contact — Get Free Estimate in 24h</a>
+                    <a href="mailto:team@we2app.com"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg> team@we2app.com</a>
+                </nav>
+                <p style="margin-top:12px; font-size:0.78rem; color:var(--text-muted); line-height:1.6;">Prefer to talk? <a href="/contact/" style="color:var(--accent); font-weight:600;">Book a free 30-min call</a> — average reply in 4 hours.</p>
+            </div>
+        </aside>
+    </main>
+
+
+<!-- ========== FOOTER ========== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="brand">
+                <a href="/" class="logo" aria-label="we2app home">we2<span>app</span></a>
+                <p>Full-service app development company. We design and build mobile, desktop, and web applications that grow businesses. Remote-first — working with teams worldwide since 2019.</p>
+                <div class="legal-badges">
+                    <span>NDA Ready</span>
+                    <span>GDPR Aware</span>
+                    <span>Remote Team</span>
+                </div>
+                <div class="social">
+                    <a href="https://www.linkedin.com/company/we2app" target="_blank" rel="noopener" aria-label="LinkedIn">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.777 13.019H3.56V9h3.554v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.454C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                    </a>
+                    <a href="https://dribbble.com/we2app" target="_blank" rel="noopener" aria-label="Dribbble">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><path d="M8.56 2.75c4.37 6.03 6.02 9.42 8.03 17.72m1.26-10.42c-2.3-.8-4.9-.93-7.42-.26M2.18 10.18c3.76.23 7.58-.57 10.64-2.8"/></svg>
+                    </a>
+                    <a href="https://github.com/we2app" target="_blank" rel="noopener" aria-label="GitHub">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                    </a>
+                    <a href="https://clutch.co/profile/we2app" target="_blank" rel="noopener" aria-label="Clutch">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    </a>
+                </div>
+            </div>
+            <div class="col">
+                <h5>Explore</h5>
+                <a href="#services">Services</a>
+                <a href="#work">Work & Case Studies</a>
+                <a href="#process">Process</a>
+                <a href="#about">About & Team</a>
+                <a href="#testimonials">Reviews</a>
+                <a href="#contact">Contact</a>
+            </div>
+            <div class="col">
+                <h5>Services</h5>
+                <a href="/services/mobile/">Mobile App Development</a>
+                <a href="/services/web/">Web Development</a>
+                <a href="/services/desktop/">Desktop Apps</a>
+                <a href="/services/design/">UI/UX Design</a>
+                <a href="/process/">MVP in 4 Weeks</a>
+                <a href="/contact/" style="color:var(--accent); font-weight:600;">Get Free Estimate →</a>
+            </div>
+            <div class="col">
+                <h5>Contact</h5>
+                <div class="contact-line">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                    <a href="mailto:team@we2app.com">team@we2app.com</a>
+                </div>
+                <div class="contact-line">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                    <span><a href="/nda/">NDA available on request</a></span>
+                </div>
+                <div class="contact-line">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                    <span>Avg. reply: 4 business hours<br/>Remote • Worldwide • Async</span>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>&copy; 2026 we2app. All rights reserved.</span>
+                <span><a href="/privacy/">Privacy Policy</a> &nbsp;•&nbsp; <a href="/terms/">Terms</a> &nbsp;•&nbsp; <a href="/nda/">NDA Template</a> &nbsp;•&nbsp; <a href="/security/">Security</a> • <a href="/sitemap.xml">Sitemap</a></span>
+            </div>
+        </div>
+    </footer>
+
+<!-- ========== RAILWAY MENU LOGIC ========== -->
+    <script>
+        const hamburger = document.getElementById('hamburger');
+        const nav = document.getElementById('nav');
+        const dropdownBtns = nav.querySelectorAll('.has-dropdown > .nav-link');
+        hamburger.addEventListener('click', () => {
+            const open = nav.classList.toggle('open');
+            hamburger.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+        // Mobile: toggle dropdowns as accordion
+        dropdownBtns.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                if (window.innerWidth <= 768) {
+                    e.preventDefault();
+                    const item = btn.parentElement;
+                    const wasOpen = item.classList.contains('open');
+                    // close siblings
+                    item.parentElement.querySelectorAll('.has-dropdown.open').forEach(el => {
+                        el.classList.remove('open');
+                        el.querySelector('.nav-link').setAttribute('aria-expanded','false');
+                    });
+                    if (!wasOpen) {
+                        item.classList.add('open');
+                        btn.setAttribute('aria-expanded','true');
+                    }
+                }
+            });
+        });
+        // close nav on link click (mobile)
+        nav.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                nav.classList.remove('open');
+                hamburger.setAttribute('aria-expanded','false');
+            });
+        });
+        // close dropdowns when clicking outside (desktop)
+        document.addEventListener('click', (e) => {
+            if (!nav.contains(e.target) && !hamburger.contains(e.target)) {
+                nav.querySelectorAll('.has-dropdown.open').forEach(el => {
+                    el.classList.remove('open');
+                    el.querySelector('.nav-link').setAttribute('aria-expanded','false');
+                });
+            }
+        });
+    </script>
+</body>
+</html>

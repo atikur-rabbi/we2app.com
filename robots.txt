@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /cdn-cgi/
+Sitemap: https://we2app.com/sitemap.xml
+Host: https://we2app.com
